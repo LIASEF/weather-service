@@ -10,7 +10,7 @@
   <version>1.0.0</version>
   <name>weather-service Maven Webapp</name>
   <url>http://maven.apache.org</url>
-  
+       <!-- Инициализация шаблонного проекта для инициализации maven проекта для создания серверного приложения-->
   <properties>
     <maven.compiler.source>11</maven.compiler.source>
     <maven.compiler.target>11</maven.compiler.target>
