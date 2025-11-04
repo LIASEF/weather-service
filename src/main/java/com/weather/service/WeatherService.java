@@ -4,11 +4,11 @@ import com.weather.model.GeoCodingResponse;
 import com.weather.model.WeatherData;
 import com.weather.model.WeatherResponse;
 //Для создание однго экземляра класса и подключение обхъявленных моделй через inject
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
+// import jakarta.enterprise.context.ApplicationScoped; // Удалено для упрощения
+// import jakarta.inject.Inject; // Удалено для упрощения
 // Для преобразования из json-> в java объеткы
-import jakarta.json.bind.Jsonb;
-import jakarta.json.bind.JsonbBuilder;
+import javax.json.bind.Jsonb;
+import javax.json.bind.JsonbBuilder;
 // Для работы http сервера
 import org.apache.hc.client5.http.classic.methods.HttpGet;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
@@ -20,10 +20,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-// Создал класс WeatherService для получения данных погоды
-@ApplicationScoped
+// Класс WeatherService для получения данных погоды
 public class WeatherService {
-    // Создал константу для URL API погоды
+    // Константа для URL API погоды
     private static final String WEATHER_API_URL = "https://api.open-meteo.com/v1/forecast";
     // Адресс для получения погоды
     
@@ -31,16 +30,17 @@ public class WeatherService {
     // Импортируем  вспомогательные сервисы
 
     // Инжектировал GeoCodingService для получения координат
-    @Inject
-    private GeoCodingService geoCodingService;
+    // @Inject // Удалено для упрощения
+    private GeoCodingService geoCodingService = new GeoCodingService();
 
     // Инжектировал CacheService для кэширования данных
-    @Inject
-    private CacheService cacheService;
+    // @Inject // Удалено для упрощения
+    private CacheService cacheService = new CacheService();
 
 
-    // Создал метод для получения данных погоды по городу
+    // Метод для получения данных погоды по городу
     public WeatherData getWeatherData(String city) throws IOException {
+
         // Сначала проверил кэш
         WeatherData cachedData = cacheService.get(city);
         if (cachedData != null) {
@@ -79,7 +79,7 @@ public class WeatherService {
                     hourlyTemps.add(new WeatherData.HourlyTemperature(times.get(i), temperatures.get(i))); // записываем данные в список
                 }
 
-                // Создал объект WeatherData
+                // Объект WeatherData
                 WeatherData weatherData = new WeatherData(city, hourlyTemps);// Сохраняем в wetherdata данные о текущем городе за 24 часа
 
                 // Сохранил данные в кэш
