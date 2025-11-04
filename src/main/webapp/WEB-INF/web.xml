@@ -16,6 +16,7 @@
             <param-name>javax.ws.rs.Application</param-name>
             <param-value>com.weather.WeatherApplication</param-value>
         </init-param>
+         <!-- Создать сервлет этот сразу а не при перевмом http запросе -->
         <load-on-startup>1</load-on-startup>
     </servlet>
 
